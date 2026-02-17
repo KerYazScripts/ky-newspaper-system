@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Santos Gazette - Multi Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&family=Roboto+Condensed:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="newspaper-wrapper" class="hidden">
+        <div id="prev-page-indicator" class="prev-page-indicator">◀</div>
+        <div id="next-page-indicator" class="next-page-indicator">▶</div>
+
+        <div id="newspaper-slider">
+            <!-- Content will be injected by JS -->
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL - MOVED OUTSIDE FOR FULLSCREEN -->
+    <div id="admin-panel" class="admin-panel hidden">
+        <div class="admin-header">
+            <h2>Newspaper Admin Panel</h2>
+            <div class="header-controls">
+                <select id="lang-select" onchange="setLanguage(this.value)">
+                    <option value="en">English</option>
+                </select>
+                <button onclick="closeAdmin()" data-i18n="close">Close</button>
+            </div>
+        </div>
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="openTab('pages')" data-i18n="pages">Pages</button>
+            <button class="tab-btn" onclick="openTab('add-news')" data-i18n="add_news">Add News</button>
+        </div>
+        <div id="pages-tab" class="tab-content">
+            <div class="admin-list" id="pages-list">
+                <!-- Pages listed here with up/down controls -->
+            </div>
+        </div>
+        <div id="add-news-tab" class="tab-content hidden">
+            <form id="add-news-form" class="admin-form">
+                <div class="form-header">
+                    <h3 data-i18n="create_news">CREATE NEW NEWS</h3>
+                    <div id="admin-error-msg" class="admin-error-msg"></div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="select_page">Select Page:</label>
+                    <select id="news-page-select"></select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="news_size">News Size (Width):</label>
+                    <select id="news-size-select">
+                        <option value="30">Narrow (%30)</option>
+                        <option value="40">Medium (%40)</option>
+                        <option value="50">Half (%50)</option>
+                        <option value="60">Wide (%60)</option>
+                        <option value="70">Very Wide (%70)</option>
+                        <option value="100">Full Page (%100)</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label data-i18n="news_title">News Title:</label>
+                    <input type="text" id="news-title" placeholder="Enter news title here..."
+                        data-i18n-placeholder="title_placeholder">
+                </div>
+                <div class="form-group full-width">
+                    <label data-i18n="image_url">Image URL:</label>
+                    <input type="text" id="news-image" placeholder="https://image-url.com/news.jpg">
+                </div>
+                <div class="form-group full-width">
+                    <label data-i18n="news_content">News Content:</label>
+                    <textarea id="news-content" placeholder="Enter news details here..."
+                        data-i18n-placeholder="content_placeholder"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="admin-footer">
+            <button id="global-action-btn" class="save-btn" onclick="handleGlobalAction()" data-i18n="save_changes">Save
+                Changes</button>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="confirm-modal">
+        <div class="confirm-content">
+            <h3 id="confirm-title">ATTENTION!</h3>
+            <p id="confirm-msg">Are you sure you want to proceed?</p>
+            <div class="confirm-actions">
+                <button id="confirm-yes" class="confirm-btn yes">YES</button>
+                <button id="confirm-no" class="confirm-btn no">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
