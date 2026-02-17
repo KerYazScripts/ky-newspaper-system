@@ -39,5 +39,6 @@ A modern, sleek, and fully manageable newspaper system. It allows players on you
 The interface is fully localized in English. Player prompts and target labels can be adjusted via `config.lua`.
 
 ---
-**Developer:** Antigravity (KY Scripts)
+**Developer:** By KerYaz.
 **Version:** 1.0.0
+
